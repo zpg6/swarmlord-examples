@@ -1,0 +1,15 @@
+{
+    "name": "swarmlord-examples",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "quickstart": "bun src/quickstart.ts"
+    },
+    "dependencies": {
+        "swarmlord": "^0.1.3"
+    },
+    "devDependencies": {
+        "@types/bun": "latest"
+    }
+}

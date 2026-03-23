@@ -10,7 +10,7 @@ import { createClient } from "swarmlord";
 
 const client = createClient({ apiKey: process.env.SWARMLORD_API_KEY! });
 
-const agent = client.agent("build");
+const agent = client.agent("coder");
 const session = await agent.createSession({ title: "Primitives: Sandbox" });
 
 // ── Direct shell: run anything, no LLM needed ──

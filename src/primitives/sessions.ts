@@ -11,7 +11,7 @@ import { createClient } from "swarmlord";
 
 const client = createClient({ apiKey: process.env.SWARMLORD_API_KEY! });
 
-const agent = client.agent("build");
+const agent = client.agent("coder");
 
 // ── Create a session and have a conversation ──
 

@@ -10,7 +10,7 @@ import { createClient } from "swarmlord";
 
 const client = createClient({ apiKey: process.env.SWARMLORD_API_KEY! });
 
-const agent = client.agent({ name: "build", permission: "allow" });
+const agent = client.agent("coder");
 const session = await agent.createSession({ title: "Primitives: Streaming" });
 
 // ── Callback API: the simple way ──

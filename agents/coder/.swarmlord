@@ -1,0 +1,11 @@
+{
+  "agents": {
+    "coder": {
+      "type": "trigger",
+      "triggerId": "7d82f7a6-3121-4450-b96f-7d78d2d71e48",
+      "webhookUrl": "https://api.swarmlord.ai/webhook/7d82f7a6-3121-4450-b96f-7d78d2d71e48",
+      "webhookSecret": "27986e27ffefffaf081a80d6861964a58c6c814a351b633853e84e6052c711a7",
+      "lastDeployedAt": 1774222456832
+    }
+  }
+}

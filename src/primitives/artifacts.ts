@@ -13,13 +13,7 @@ const client = createClient({ apiKey: process.env.SWARMLORD_API_KEY! });
 import { writeFileSync, mkdirSync } from "fs";
 import { dirname, join } from "path";
 
-const agent = client.agent({
-    name: "build",
-    config: {
-        permission: "allow",
-        instructions: ["Always use tools to complete tasks. Never respond with only text."],
-    },
-});
+const agent = client.agent("coder");
 const session = await agent.createSession({ title: "Primitives: Artifacts" });
 
 // ── Seed the sandbox with a spec file, then let the agent build ──

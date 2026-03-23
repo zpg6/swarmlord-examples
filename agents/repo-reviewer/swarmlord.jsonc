@@ -1,0 +1,23 @@
+{
+    "$schema": "https://swarmlord.ai/config.json",
+    "name": "repo-reviewer",
+    "description": "Clone a repo and summarize recent changes",
+    "model": "google/gemini-3-flash-preview",
+
+    "trigger": {
+        "provider": "generic",
+    },
+
+    "tools": {
+        "bash": true,
+        "read": true,
+        "write": true,
+        "glob": true,
+        "grep": true,
+        "skill": true,
+        "websearch": false,
+        "browser": false,
+    },
+
+    "permission": { "*": "allow" },
+}

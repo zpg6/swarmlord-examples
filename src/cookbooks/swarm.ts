@@ -17,7 +17,7 @@ console.log(`Launching ${repos.length} agents in parallel...\n`);
 const tasks = await Promise.all(
     repos.map(repo =>
         client
-            .agent("build")
+            .agent("swarm-review")
             .run(
                 `Clone ${repo} (shallow: git clone --depth 20) into /workspace/repo. Read the diffs of the last 5 commits to the default branch using git log -p -5. Write a concise review and summary of the changes to /workspace/summary.md. Focus on architectural decisions and code quality.`,
                 { title: `Review: ${repo.split("/").pop()}` }

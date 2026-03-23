@@ -1,0 +1,20 @@
+{
+    "$schema": "https://swarmlord.ai/config.json",
+    "name": "browser-screenshots",
+    "description": "Browse pages and capture screenshots",
+    "model": "google/gemini-3-flash-preview",
+
+    "trigger": {
+        "provider": "generic",
+    },
+
+    "tools": {
+        "bash": true,
+        "read": true,
+        "write": true,
+        "browser": true,
+        "websearch": false,
+    },
+
+    "permission": { "*": "allow" },
+}

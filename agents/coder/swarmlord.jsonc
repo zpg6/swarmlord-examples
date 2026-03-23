@@ -1,0 +1,28 @@
+{
+    "$schema": "https://swarmlord.ai/config.json",
+    "name": "coder",
+    "description": "General-purpose coding agent with full tool access",
+    "model": "google/gemini-3-flash-preview",
+
+    "trigger": {
+        "provider": "generic",
+    },
+
+    "tools": {
+        "bash": true,
+        "read": true,
+        "write": true,
+        "edit": true,
+        "grep": true,
+        "glob": true,
+        "task": true,
+        "todoread": true,
+        "todowrite": true,
+        "websearch": true,
+        "webfetch": true,
+        "browser": true,
+        "batch": true,
+    },
+
+    "permission": { "*": "allow" },
+}

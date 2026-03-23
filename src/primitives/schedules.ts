@@ -1,8 +1,8 @@
 /**
- * Schedules — recurring agent runs on a cron.
+ * Schedules — list and inspect cron-triggered agents from the SDK.
  *
- * Set it and forget it. Your agent runs on a cron,
- * creates a fresh session each time, and you can inspect results at any point.
+ * Schedules are created via the CLI (`swarmlord deploy` with a `schedule` config).
+ * From the SDK, you can list them and browse sessions they've created.
  *
  * Usage: bun src/primitives/schedules.ts
  */
@@ -10,47 +10,27 @@ import { createClient } from "swarmlord";
 
 const client = createClient({ apiKey: process.env.SWARMLORD_API_KEY! });
 
-const agent = client.agent({
-    name: "build",
-    permission: "allow",
-});
+// ── List all schedules (deployed via CLI) ──
 
-// ── Create a schedule: agent runs every weekday at 9am ──
+const schedules = await client.listSchedules();
+console.log(`Total schedules: ${schedules.length}\n`);
 
-const schedule = await agent.schedule({
-    cron: "0 9 * * 1-5",
-    prompt:
-        "Check /workspace for any TODO comments in source files. " +
-        "Write a summary of findings to /workspace/todo-report.md.",
-});
-console.log(`Schedule created: ${schedule.id}`);
-
-// ── Trigger it manually right now (returns a Task handle) ──
-
-console.log("Triggering manually...");
-const task = await schedule.trigger();
-const result = await task.result({ timeoutMs: 120_000 });
-console.log(`Result: ${result.status}`);
-console.log(`Output:\n${result.text.slice(0, 300)}\n`);
-
-// ── Manage the schedule ──
-
-await schedule.pause();
-console.log("Schedule paused.");
-
-await schedule.resume();
-console.log("Schedule resumed.");
-
-// ── List all schedules ──
-
-const all = await client.listSchedules();
-console.log(`\nTotal schedules: ${all.length}`);
-for (const s of all) {
+for (const s of schedules) {
     console.log(`  ${s.id} — cron: ${s.cron}, enabled: ${!!s.enabled}`);
 }
 
-// ── Cleanup ──
+// ── Browse sessions — each cron tick creates a session you can inspect ──
 
-await schedule.delete();
-await client.session(task.id).end();
-console.log("\nSchedule cleaned up.");
+const sessions = await client.listSessions({ limit: 5 });
+console.log(`\nRecent sessions: ${sessions.length}`);
+
+for (const s of sessions) {
+    console.log(`  ${s.id} — "${s.title}" (${s.status})`);
+}
+
+// ── To create or manage schedules, use the CLI: ──
+//
+//   swarmlord deploy        # deploy agent with schedule config
+//   swarmlord pause <name>  # pause the schedule
+//   swarmlord resume <name> # resume the schedule
+//   swarmlord destroy <name> # delete the schedule

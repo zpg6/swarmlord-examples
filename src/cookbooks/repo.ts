@@ -3,7 +3,7 @@ import { writeFileSync, mkdirSync } from "fs";
 
 // prepare
 const client = createClient({ apiKey: process.env.SWARMLORD_API_KEY! });
-const session = await client.agent("build").createSession();
+const session = await client.agent("repo-reviewer").createSession();
 
 // run agent
 await session.send(

@@ -12,13 +12,7 @@ import { createClient, type FilePart } from "swarmlord";
 const client = createClient({ apiKey: process.env.SWARMLORD_API_KEY! });
 import { writeFileSync, mkdirSync } from "fs";
 
-const agent = client.agent({
-    name: "build",
-    config: {
-        permission: "allow",
-        instructions: ["Always use tools to complete tasks. Never respond with only text."],
-    },
-});
+const agent = client.agent("coder");
 const session = await agent.createSession({ title: "Primitives: Attachments" });
 
 // ── Upload: encode a CSV and send it as a file part ──

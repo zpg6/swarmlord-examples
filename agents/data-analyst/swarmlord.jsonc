@@ -1,0 +1,23 @@
+{
+    "$schema": "https://swarmlord.ai/config.json",
+    "name": "data-analyst",
+    "description": "Analyze CSV data and produce styled charts and reports",
+    "model": "google/gemini-3-flash-preview",
+
+    "trigger": {
+        "provider": "generic",
+    },
+
+    "tools": {
+        "bash": true,
+        "read": true,
+        "write": true,
+        "edit": true,
+        "glob": true,
+        "skill": true,
+        "websearch": false,
+        "browser": false,
+    },
+
+    "permission": { "*": "allow" },
+}

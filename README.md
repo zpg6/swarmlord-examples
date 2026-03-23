@@ -37,7 +37,10 @@ swarmlord auth login
 The SDK examples reference deployed agents by name. Deploy the ones you need before running the corresponding examples:
 
 ```bash
-# Required for all SDK primitives and quickstart
+# Required for the quickstart
+cd agents/data-analyst && swarmlord deploy && cd ../..
+
+# Required for SDK primitives
 cd agents/coder && swarmlord deploy && cd ../..
 
 # Required for the browser cookbook
@@ -66,6 +69,7 @@ Config-file agents — each is a self-contained project you can test and deploy 
 
 | Agent                                              | What it does                                                      |
 | -------------------------------------------------- | ----------------------------------------------------------------- |
+| [data-analyst](agents/data-analyst/)               | Analyze CSV data and produce styled charts and reports            |
 | [coder](agents/coder/)                             | General-purpose coding agent with full tool access                |
 | [browser-screenshots](agents/browser-screenshots/) | Navigate pages and capture screenshots with headless Chromium     |
 | [repo-reviewer](agents/repo-reviewer/)             | Clone a repo, analyze recent commits, produce a structured review |
